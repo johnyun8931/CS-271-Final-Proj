@@ -1,0 +1,56 @@
+# Scenario-generator configuration (src/advisor/scenarios.py).
+#
+# The generator enumerates the cartesian product of the varied factors below.
+# Scenario count = base_mixes x (mix_variants + 1) x archetypes x start_states
+#                  x scales x seeds_per_combo.
+# Dataset rows   = scenario_count x number_of_candidates (6 candidates today).
+#
+# Current sizing (tuned for a ~3-4 hour background run):
+#   2 base mixes x (2 + 1) variants x 3 archetypes x 2 start-states x 2 scales
+#   x 2 seeds = 144 scenarios.
+#   144 scenarios x 6 candidates = 864 labeled decisions.
+#   At scales 0.1/0.3 each scenario reseeds a mid-size DB and replays it, so a
+#   full run takes a few hours — run it in the background.
+#
+# Determinism: a fixed master_seed makes the whole scenario set regenerate
+# identically. Per-scenario data seeds are derived from master_seed + factors.
+
+master_seed: 257
+
+# Base workload mixes (must exist in config/workload.yaml).
+base_mixes: [baseline, shifted]
+
+# Number of JITTERED mix variants per base mix (variant 0 is the unperturbed
+# mix, so the effective number of mix settings is mix_variants + 1).
+mix_variants: 2
+
+# Workload archetypes — the regime that decides whether an index DECISIVELY
+# matters, which is what produces confident labels. A dataset built only from 'blended' mixes
+# dilutes every index's effect below the measurement noise and yields ~95%
+# near-ties; adding focused archetypes gives decisive CREATE/KEEP and NO-OP/DROP
+# labels.
+#   blended       : the realistic named mix (ambiguous / near-tie middle)
+#   focused_read  : reads dominated by queries that USE the candidate's column
+#                   -> index decisively helps -> confident CREATE / KEEP
+#   write_indexed : writes dominated by updates to the candidate's column
+#                   -> index decisively costs -> confident NO-OP / DROP
+archetypes: [blended, focused_read, write_indexed]
+
+# Starting index state. BOTH are required so KEEP/DROP labels are reachable,
+# not only CREATE/NO-OP.
+start_states: [absent, present]
+
+# Miniaturized DB scale factors. These must be large enough that a useful index
+# produces a MEASURABLE read benefit — at very small scales (<=0.01) a seq scan
+# over the tiny tables is already free, so every index looks like pure cost and
+# the labeler degenerates to "never index" (no CREATE/KEEP labels). The cost
+# normalization bounds (config/cost_score.yaml) MUST be calibrated at these same
+# scales (scripts/calibrate_bounds.py) so real read differences are not clamped.
+scales: [0.1, 0.3]
+
+# Distinct data seeds per factor combination (varies selectivity / cardinality).
+seeds_per_combo: 2
+
+# Max fractional perturbation applied to each template weight in a jittered
+# variant (e.g. 0.30 == up to +/-30%).
+jitter: 0.30

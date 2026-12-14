@@ -44,4 +44,4 @@ python profile_dataset.py
 | [decisions_v2.csv](data/decisions_v2.csv) | `d74db844bd8c4b19f511a7d717053f3ea109c9370e1043ba7054c10158042193` |
 | [decisions_v2.jsonl](data/decisions_v2.jsonl) | `8d4461524ed3d4c2353584b4d078d6d8c79edf56cb284d45460ec41916ffb1df` |
 
-The source measurements used a disposable PostgreSQL 16 instance with `pg_stat_statements` preloaded and autovacuum disabled during replay. Use the frozen snapshot for repeatable comparisons because replay measurements vary with server conditions.
+The source measurements used a disposable PostgreSQL 16 instance with `pg_stat_statements` preloaded and autovacuum disabled during replay. The [dataset generator](dataset-generation/README.md) includes the schema, workload, advisor code, and cost configuration needed to collect fresh measurements. Use the frozen snapshot for repeatable model comparisons because replay measurements vary with server conditions.

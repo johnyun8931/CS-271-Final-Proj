@@ -7,3 +7,5 @@ __pycache__/
 *.fls
 *.synctex.gz
 *.log
+phase-1/dataset-generation/data/
+phase-1/dataset-generation/.env

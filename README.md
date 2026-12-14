@@ -4,7 +4,7 @@ This machine learning project compares hard and soft targets, with and without c
 
 | Phase | Deliverables |
 | --- | --- |
-| 1 | [Proposal](phase-1/phase-1-proposal.pdf), [dataset card and provenance](phase-1/README.md) |
+| 1 | [Proposal](phase-1/phase-1-proposal.pdf), [dataset card](phase-1/README.md), [PostgreSQL dataset generator](phase-1/dataset-generation/README.md) |
 | 2 | [Baseline and technical specification](phase-2/phase-2-baseline-and-specification.pdf), [metrics](phase-2/results/baseline_metrics.json) |
 | 3 | [Methodology and diagram](phase-3/phase-3-methodology.pdf), [offline experiment dashboard](phase-3/results/experiment_dashboard.html) |
 | 4 | [IEEE LaTeX paper draft](phase-4/paper/final-paper.tex), [robustness, failure cases, and latency](phase-4/results/final_evaluation.json) |
@@ -22,6 +22,8 @@ python -B phase-4/run_final_evaluation.py
 ```
 
 Every experiment uses the same SHA-256-verified CSV. The scripts write JSON metrics and, where applicable, per-decision predictions to their phase's results directory. Randomized feature corruption uses 20 fixed draws per setting. Model metrics and qualitative cases are reproducible with the pinned environment. Wall-clock fit times and CPU latency percentiles vary with hardware and load.
+
+To recreate the dataset with fresh measurements, follow the [PostgreSQL replay and labeling instructions](phase-1/dataset-generation/README.md). Live replay writes separate exports so the frozen files used in the reported experiments stay intact.
 
 ## Build the paper
 
