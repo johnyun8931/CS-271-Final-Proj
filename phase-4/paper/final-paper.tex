@@ -1,0 +1,169 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\input{results-tables.tex}
+
+\title{Confidence-Weighted Supervision for PostgreSQL Index Decisions Under Telemetry Corruption}
+\author{\IEEEauthorblockN{John Yun}
+\IEEEauthorblockA{Machine Learning Final Project}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An index advisor must balance faster reads against write overhead, storage, and build cost. Repeated workload measurements can be ambiguous about the preferred action, leaving a hard training label where the costs are nearly tied. We test whether a tabular multilayer perceptron benefits from using both soft action targets and confidence-based example weights. We compare four training objectives with a fixed architecture on 864 synthetic PostgreSQL decisions. Confidence-weighted soft labels reduce mean decision-cost regret from 0.004667 to 0.004131 in scenario-grouped validation and yield 0.003275 regret on the legacy shifted workload, compared with 0.003251 for the hard-label control. On that shifted workload with 30\% random numeric-feature dropout, mean regret is 0.007914 for the proposed model and 0.010147 for the control. Both models deteriorate when the complete workload-telemetry block is unavailable. On a single CPU thread, their median model-path inference latency is 36.6 microseconds per decision. These results identify a benefit under simulated missing telemetry and leave generalization to newly measured SQL workloads open.
+\end{abstract}
+
+\begin{IEEEkeywords}
+database tuning, index selection, soft labels, robustness, PostgreSQL
+\end{IEEEkeywords}
+
+\section{Introduction}
+Secondary indexes can speed up selective queries while consuming storage and increasing the work performed during writes. Index construction introduces a further cost when the physical design changes. These trade-offs depend on the current workload, so an advisor must decide whether to create, keep, or drop each candidate index. A candidate that pays for itself in a read-heavy workload can become expensive if later writes frequently touch the indexed column.
+
+This project studies the decision stage for one PostgreSQL index candidate at a time. Its dataset was constructed by replaying synthetic workloads with and without an index and assigning a cost score to each legal action. The reference is the lower-cost action. The benchmark also records how convincingly it won. An advisor that agrees with the reference more often can still incur greater cost if its disagreements occur on candidates where the alternatives differ substantially. For this reason our primary metric measures the additional cost of choosing the higher-cost legal action.
+
+We ask whether a small multilayer perceptron (MLP) trained with confidence-weighted soft action targets has lower regret than the same model trained with unweighted hard targets when inputs shift or become unreliable. The experiment varies whether the training target is hard or soft and whether uncertain observations receive less weight. This gives a direct comparison to the hard-label baseline and tests each change in isolation. We then simulate missing or inaccurate telemetry while holding the actual workload decisions fixed. We use the same corruption draws for all training methods and examine example failures and inference time.
+
+\section{Related Work}
+Zhou et al.\ decompose an advisor into candidate generation, selection, and benefit estimation and compare existing components in a common benchmark~\cite{zhou}. We fix the candidate set so the observed effects arise at the action-prediction stage. Ding et al.\ use query executions to improve assessments of index changes beyond what the optimizer predicts~\cite{ding}. Learned Index Benefits uses query and index features to predict relative performance improvements~\cite{lib}. Our action target also depends on measured performance, but treats the trade-off as a decision over two legal outcomes for the current index state.
+
+Noise in index-benefit measurement has motivated methods for representing uncertainty. Beauty quantifies estimator uncertainty and uses what-if estimation as a fallback~\cite{beauty}. RIB models noisy index-benefit observations with a graph encoder and probabilistic quantile regression~\cite{rib}. Our experiment uses uncertainty at training time through the empirical measurement spread. The learner is a small MLP over tabular predictors, and its predictions drive individual lifecycle actions. NeurBench motivates evaluating learned database components under controlled shifts~\cite{neurbench}. We isolate corruption of the model's input observations from changes in the underlying cost function. This distinction matters when a workload is unchanged but an advisor receives incomplete counters or inaccurate plan estimates.
+
+\section{Methodology}
+\subsection{Data and Reference Actions}
+The frozen benchmark contains 864 decisions from 144 scenarios with six single-column candidates per scenario. Its synthetic schema contains customers, orders, and order items. The scenarios vary database scale, starting index state, workload mix, archetype, and seed. A blended workload spreads activity across templates. Focused-read workloads concentrate activity on reads that use a candidate column. Indexed-write workloads concentrate activity on writes that affect that column. The workload design gives examples with strong benefits, visible write costs, and many small differences between actions.
+
+Let $C(a)$ be the normalized cost score for legal action $a$. The score weights normalized read runtime, write overhead, index storage, and build time by 0.50, 0.30, 0.10, and 0.10, respectively. The benchmark evaluates an index-present outcome against an index-absent outcome. The legal actions while the index is absent are CREATE and NO-OP. While the index is present they are KEEP and DROP. The cost gap $\Delta$ is the score of the worse action minus the score of the better action. A label is confident if $\Delta$ exceeds the combined measurement spread $s$. The snapshot has 304 confident decisions and 560 near-ties.
+
+The feature vector contains query frequency, estimated selectivity, estimated cardinality, three plan estimates, index scan count, index size, workload write rate, candidate-column write rate, and a Boolean index-existence flag. We standardize the ten numeric fields with training-partition statistics and preserve the flag as a binary input. Scenario IDs, workload tags, cost gaps, confidence, and teacher probabilities serve evaluation or training roles outside the feature matrix. Feature scaling and corruption replacement values are computed independently of the shifted test rows.
+
+\subsection{Model, Targets, and Weights}
+The MLP maps the eleven inputs to sixteen ReLU hidden units and one sigmoid output $p$, interpreted as the probability that the index should be present after the decision. A value of at least 0.5 maps to CREATE or KEEP, depending on the current state. A smaller value maps to NO-OP or DROP. This end-state parameterization yields a legal action for every prediction without comparing irrelevant actions.
+
+In hard-label training, the target $y$ equals one when the minimum-cost action leaves the index present and zero otherwise. The soft target is the stored teacher probability of the legal index-present action, normalized by the sum of the two legal probabilities. The teacher assigns one-hot probabilities to confident rows. On near-ties, it uses a soft minimum of the two measured scores at a temperature based on their spread, giving both outcomes probability mass.
+
+We use binary cross-entropy, expressed for model logits $z_i$ and targets $y_i$ as
+\begin{equation}
+ \mathcal{L} =
+ \frac{\sum_i w_i \left[\log(1+\exp(z_i))-y_i z_i\right]}
+ {\sum_i w_i}.
+\end{equation}
+Uniform training uses $w_i=1$. Confidence-weighted training uses $w_i=\Delta_i/(\Delta_i+s_i)$ with a zero fallback if the denominator vanishes. Normalizing by the weight sum keeps overall gradient scale comparable. Softening changes the target of a near-tie. Weighting changes how much its gradient contributes. Their combination can have an effect even when either change alone shows little improvement.
+
+Every fixed model uses 300 full-batch gradient steps with learning rate 0.03 and seed 257. The biases start at zero. The hidden weights have Gaussian standard deviation $\sqrt{2/11}$, and the output weights use $\sqrt{1/16}$. The model, input processing, initialization, optimizer, and decision threshold are held fixed across the four conditions.
+
+\section{Experiments}
+\subsection{Splits and Measurements}
+The benchmark's baseline mix serves development. It has 432 decisions from 72 scenarios. We use five-fold grouped validation, keeping all six decisions from each scenario in one fold. We pool predictions from the validation folds to compute metrics. For the shifted evaluation we refit each fixed model on all baseline decisions and predict the 432 decisions in 72 separate legacy shifted scenarios. The legacy shift changes the frequency of known query templates and was used during benchmark development. The corruptions introduced below are new changes to how the model observes these workloads.
+
+The main metric is mean decision-cost regret. With exactly two legal actions, each decision's regret equals zero for a match to the reference and $\Delta$ for the alternative. Accuracy treats these disagreements equally. Regret records their measured severity. We also report macro-F1, the unweighted average of the four action-level F1 scores. For clean comparisons we estimate a paired 95\% percentile interval for the difference between weighted-soft and hard-label predictions using 5,000 resamples of whole scenarios. The bootstrap keeps the fitted predictions fixed and describes variation across these scenarios.
+
+A secondary development-only sweep varies hidden widths 8, 16, and 32 and learning rates 0.01, 0.03, and 0.10 for the weighted-soft model. The same grouped validation supports both the sweep and its summary, so we treat those scores as exploratory. We retain the original 16-unit, 0.03 configuration in all reported corruption tests, so the comparison still isolates the training objectives.
+
+\subsection{Robustness Testing}
+We apply three families of corruption to the legacy shifted inputs after training. Each corruption preserves the recorded workload, current index state, reference action, and cost gap.
+\begin{itemize}
+ \item \emph{Random telemetry dropout.} Independently mark numeric observations missing with probabilities 0.10, 0.30, or 0.50. Replace affected fields with their feature-wise training medians. The state flag is always available.
+ \item \emph{Missing blocks.} Replace all five planner features with their training medians, or replace all three workload descriptors (query frequency, workload write rate, and candidate-column write rate). These tests simulate loss of a telemetry source.
+ \item \emph{Planner noise.} Add zero-mean Gaussian noise with standard deviation 0.25 or 0.50 times each planner feature's training standard deviation. Keep estimates nonnegative, clip selectivity to $[0,1]$, and cap startup cost at total cost.
+\end{itemize}
+The stochastic tests each use twenty seeds, 4100 through 4119. We reuse the same draws across models and the same base draws across severity settings. We report the mean over these draws. This experiment evaluates sensitivity to degraded observations, using the existing replay scores as a reference for the underlying workload.
+
+\subsection{Qualitative Error Analysis and Timing}
+We select the largest-regret clean error shared by the hard and weighted-soft models and the largest clean error exclusive to each model. We also select the largest new weighted-soft error when planner features go missing. We report the model probabilities and inspect the recorded workload and index features for plausible explanations. This selection highlights consequential errors; it does not estimate how common each failure mechanism is.
+
+We measure batch-size-one prediction on an Intel Core Ultra 7 155H with 32 GiB RAM and Windows 11. Python 3.13.3 and NumPy 2.5.4 run the model on one numerical thread. The benchmark performs 1,000 warm-up calls followed by 10,000 timed calls per model, interleaving model order and cycling through the 432 clean shifted inputs. The timed code standardizes a prepared feature row, executes the MLP, and selects a legal action. Database telemetry collection, model training, and index DDL are outside this timing boundary.
+
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Fixed-setting results on the development and legacy shifted mixes. F1 is macro-averaged.}
+\label{tab:clean}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Grouped validation} & \multicolumn{2}{c}{Legacy shift} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Training method & F1 & Regret & F1 & Regret \\
+\midrule
+\ComparisonRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Mean normalized cost regret under common test-time feature corruptions. Random conditions average 20 draws on the same 432 decisions.}
+\label{tab:corruption}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input condition & Hard labels & Soft labels & Weighted hard labels & Weighted soft labels \\
+\midrule
+\CorruptionRows
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Clean and Corrupted Inputs}
+In grouped validation, weighted-soft supervision reduces mean regret from 0.004667 to 0.004131, a relative reduction of 11.5\%. Macro-F1 falls from 0.785 to 0.771 (Table~\ref{tab:clean}). The paired regret difference has a 95\% interval of $[-0.001555,0.000341]$. On the clean legacy shift the weighted-soft model has slightly higher regret (0.003275 versus 0.003251). The paired difference is $+0.000024$ with a 95\% interval of $[-0.000673,0.000757]$. The clean comparison leaves the effect on regret under workload shift unresolved. The best weighted-soft development sweep setting used eight hidden units and learning rate 0.10 and scored 0.003875 mean regret on those folds.
+
+The weighted-soft model has lower mean regret than the hard-label control across all three random dropout levels (Fig.~\ref{fig:dropout}). At 30\% dropout, the two losses are 0.007914 and 0.010147, respectively, a relative difference of about 22\%. Across draws the regret standard deviations are 0.001418 and 0.001819. The corresponding mean macro-F1 values are 0.696 and 0.704. Lower regret here coexists with lower label agreement, which is consistent with the models making different mistakes on decisions with unequal costs. Regret increases as fields are removed under every training objective.
+
+Table~\ref{tab:corruption} also shows that the benefit depends on the corruption family. Under $0.50\sigma$ planner noise, the weighted-soft model reaches 0.003580 regret while the hard-label control reaches 0.003254. Both models degrade substantially if the workload block is missing, reaching approximately 0.0267 regret. That block communicates how often a candidate is relevant and how costly its maintenance might be. The index statistics alone leave much of the decision ambiguous.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{dropout-regret.pdf}
+\caption{Cost regret as numeric telemetry becomes unavailable. Points average twenty matched dropout draws at each nonzero rate.}
+\label{fig:dropout}
+\end{figure}
+
+\subsection{Representative Failures}
+\textbf{Shared error on \texttt{orders.created\_at}.}
+In \texttt{shifted-v2-blended-present-s0p3-1}, the reference is KEEP, but the hard and weighted-soft models both choose DROP, with index-present probabilities of 0.370 and 0.443. The cost gap is 0.080716. The column is used by 9\% of queries and receives writes at a 16\% rate, but the planner predicts one row and the observed index has 23 scans. The result suggests that the low query share and measurable write exposure may dominate the model's treatment of a highly selective predicate.
+
+\textbf{Hard-only error on \texttt{customers.country}.}
+In \texttt{shifted-v1-blended-absent-s0p3-0}, the control chooses NO-OP and gives the index-present state probability 0.316. Weighted soft labels move the prediction to CREATE at 0.515, avoiding 0.049300 regret. The overall workload write rate is 0.40, but none of the workload writes touches this candidate column. The CREATE prediction may reflect the absence of index maintenance on that column. Its proximity to the threshold also leaves it susceptible to small input changes.
+
+\textbf{Weighted-soft-only error on \texttt{orders.status}.}
+In \texttt{shifted-v2-blended-absent-s0p1-1}, the reference is NO-OP with a gap of 0.084667. The control chooses NO-OP at $p=0.369$, but weighted-soft training produces CREATE at $p=0.589$. This candidate has an estimated selectivity near 0.20 and a column-specific write rate of 0.30. The result suggests the weighted-soft boundary may undervalue maintenance cost relative to planner features for this combination. Replacing the planner block changes its choice back to NO-OP on this row.
+
+\textbf{Planner-loss failure on \texttt{order\_items.unit\_price}.}
+In \texttt{shifted-v1-blended-present-s0p3-0}, the weighted-soft model correctly chooses KEEP at $p=0.539$. Replacing the planner block makes it choose DROP at $p=0.375$, incurring 0.077253 regret. The original plan estimates 13 rows on a table with roughly 600,000 rows. Median replacement removes the evidence of this condition. This intervention identifies a sensitivity to the feature block as a whole. A field-by-field intervention would be needed to attribute the flip.
+
+\subsection{Inference Efficiency}
+\begin{table}[t]
+\centering
+\caption{Single-decision CPU model-path latency in microseconds.}
+\label{tab:latency}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training method & Median & P95 & P99 \\
+\midrule
+\LatencyRows
+\bottomrule
+\end{tabular}
+\end{table}
+All four models use the same inference graph. Their measured medians span 36.6--36.8 microseconds and their 95th percentiles span 58.1--58.9 microseconds (Table~\ref{tab:latency}). Tail times vary more than the medians. The benchmark supports comparing the model path across training objectives on this computer. A deployment would also incur database-side costs for feature collection and whatever DDL the advisor recommends.
+
+\section{Limitations}
+Each scenario contributes related candidates, and the source database uses a single synthetic schema with single-column comparisons. Grouped folds account for scenario membership, but the benchmark leaves joint index interactions, complex schemas, and other cost objectives outside scope. The confidence values come from the benchmark's measurement spread and should be interpreted as relative evidence from those measurements. Training uses a single initialization in the controlled comparison. The uncertainty intervals resample test scenarios, while the corruption variation summarizes random masks and noise draws.
+
+The shifted test reuses SQL templates and its labels were examined during benchmark development. Missing features and noisy estimates change what the model sees while leaving its true reference action fixed. A real change to the workload can also change the best action. The next experiment should generate new SQL templates and seeds, capture initial-state features before comparative replay, and measure both legal actions under the frozen cost objective. This would test transfer of the learned strategy to new decisions.
+
+\section{Conclusion}
+Confidence-weighted soft targets lowered validation regret but did not establish a cost improvement on the clean legacy shifted mix. They reduced the cost of decisions under random telemetry loss at all tested rates, while neither supervision objective addressed the larger degradation from a missing workload block. The controlled comparison suggests a limited benefit from changing the training loss without changing the model architecture or inference path. Testing freshly measured workloads remains the next step for judging transfer to unseen SQL.
+
+\begin{thebibliography}{00}
+\bibitem{zhou} W.~Zhou, C.~Lin, X.~Zhou, and G.~Li, \emph{Breaking It Down: An In-depth Study of Index Advisors}, Proc. VLDB Endow., 2024. \url{https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/index-eab-vldb24.pdf}
+\bibitem{ding} B.~Ding \emph{et al.}, \emph{AI Meets AI: Leveraging Query Executions to Improve Index Recommendations}, Proc. ACM SIGMOD, 2019, doi: 10.1145/3299869.3324957.
+\bibitem{lib} J.~Shi, G.~Cong, and X.-L.~Li, \emph{Learned Index Benefits: Machine Learning Based Index Performance Estimation}, Proc. VLDB Endow., vol.~15, no.~13, 2022.
+\bibitem{beauty} T.~Yu, Z.~Zou, and H.~Xiong, \emph{Can Uncertainty Quantification Improve Learned Index Benefit Estimation?}, IEEE Trans. Knowl. Data Eng., 2025, doi: 10.1109/TKDE.2025.3591237.
+\bibitem{rib} S.~Chen \emph{et al.}, \emph{RIB: Robust Learning-based Index Benefit Estimation}, Proc. ACM Manage. Data, vol.~4, no.~1, 2026.
+\bibitem{neurbench} Z.~Zhao \emph{et al.}, \emph{NeurBench: A Benchmark Suite for Learned Database Components with Drift Modeling}, arXiv:2503.13822, 2026.
+\end{thebibliography}
+\end{document}

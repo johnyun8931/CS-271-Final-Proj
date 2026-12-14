@@ -1,0 +1,2860 @@
+{
+  "dataset_sha256": "d74db844bd8c4b19f511a7d717053f3ea109c9370e1043ba7054c10158042193",
+  "training_decisions": 432,
+  "evaluation_decisions": 432,
+  "model_config": {
+    "hidden_units": 16,
+    "epochs": 300,
+    "learning_rate": 0.03,
+    "seed": 257,
+    "folds": 5
+  },
+  "evaluation": "legacy shifted snapshot with label-preserving feature corruptions",
+  "corruption_seeds": [
+    4100,
+    4101,
+    4102,
+    4103,
+    4104,
+    4105,
+    4106,
+    4107,
+    4108,
+    4109,
+    4110,
+    4111,
+    4112,
+    4113,
+    4114,
+    4115,
+    4116,
+    4117,
+    4118,
+    4119
+  ],
+  "dropout_rates": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "planner_noise_levels_in_training_sd": [
+    0.25,
+    0.5
+  ],
+  "training_medians": {
+    "query_frequency": 0.115,
+    "est_selectivity": 4.583288889481473e-05,
+    "est_cardinality": 150000.0,
+    "explain_startup_cost": 2.415,
+    "explain_total_cost": 505.16499999999996,
+    "explain_plan_rows": 10.0,
+    "index_scans_observed": 0.0,
+    "index_size_bytes": 28672.0,
+    "workload_write_rate": 0.2,
+    "column_write_rate": 0.08
+  },
+  "planner_features": [
+    "est_selectivity",
+    "est_cardinality",
+    "explain_startup_cost",
+    "explain_total_cost",
+    "explain_plan_rows"
+  ],
+  "workload_features": [
+    "query_frequency",
+    "workload_write_rate",
+    "column_write_rate"
+  ],
+  "aggregate": {
+    "clean": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.7777777777777778,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7601125891071147,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.0032510486111111117,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.7569444444444444,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.744499593254444,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.003588622685185185,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.7662037037037037,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7476133016747564,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.003197060185185185,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.7592592592592593,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7485702816090625,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.0032752523148148146,
+          "sd_across_draws": 0.0
+        }
+      }
+    },
+    "planner_missing": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.7638888888888888,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7418830166027084,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.003511976851851851,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.7708333333333334,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7514013740674801,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.003394733796296296,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.7638888888888888,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7418830166027084,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.003511976851851851,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.7731481481481481,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7546127724694411,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.0033997453703703707,
+          "sd_across_draws": 0.0
+        }
+      }
+    },
+    "workload_missing": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.5717592592592593,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.5087732752807544,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.02667476157407407,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.5578703703703703,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.4865137005457334,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.026476564814814814,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.5439814814814815,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.4624871296901185,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.026698187499999998,
+          "sd_across_draws": 0.0
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.5138888888888888,
+          "sd_across_draws": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.4474567998715008,
+          "sd_across_draws": 0.0
+        },
+        "mean_cost_regret": {
+          "mean": 0.026770909722222222,
+          "sd_across_draws": 0.0
+        }
+      }
+    },
+    "dropout_0.1": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.7671296296296297,
+          "sd_across_draws": 0.008098544298396255
+        },
+        "macro_f1": {
+          "mean": 0.746151335724133,
+          "sd_across_draws": 0.008782800700020698
+        },
+        "mean_cost_regret": {
+          "mean": 0.0048396872685185196,
+          "sd_across_draws": 0.000709283760420287
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.7464120370370371,
+          "sd_across_draws": 0.011492187175802355
+        },
+        "macro_f1": {
+          "mean": 0.733495217212376,
+          "sd_across_draws": 0.011624016039423826
+        },
+        "mean_cost_regret": {
+          "mean": 0.004228719328703704,
+          "sd_across_draws": 0.000622139722784974
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.7561342592592593,
+          "sd_across_draws": 0.009635720785435297
+        },
+        "macro_f1": {
+          "mean": 0.7358792351560347,
+          "sd_across_draws": 0.009962124497654032
+        },
+        "mean_cost_regret": {
+          "mean": 0.004525473495370371,
+          "sd_across_draws": 0.0005022416295526858
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.7424768518518519,
+          "sd_across_draws": 0.01204760486956965
+        },
+        "macro_f1": {
+          "mean": 0.7315311765229979,
+          "sd_across_draws": 0.012076604823674574
+        },
+        "mean_cost_regret": {
+          "mean": 0.0041526635416666655,
+          "sd_across_draws": 0.0006322873223639391
+        }
+      }
+    },
+    "dropout_0.3": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.737037037037037,
+          "sd_across_draws": 0.012235717857780092
+        },
+        "macro_f1": {
+          "mean": 0.7038989900206366,
+          "sd_across_draws": 0.016186217350360636
+        },
+        "mean_cost_regret": {
+          "mean": 0.010147345833333333,
+          "sd_across_draws": 0.0018186832277408188
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.7152777777777779,
+          "sd_across_draws": 0.014004151353939061
+        },
+        "macro_f1": {
+          "mean": 0.6966897134374377,
+          "sd_across_draws": 0.015781785876833578
+        },
+        "mean_cost_regret": {
+          "mean": 0.00817012326388889,
+          "sd_across_draws": 0.001501866431098973
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.7282407407407409,
+          "sd_across_draws": 0.014665772279127003
+        },
+        "macro_f1": {
+          "mean": 0.6996325171361415,
+          "sd_across_draws": 0.01802760965429733
+        },
+        "mean_cost_regret": {
+          "mean": 0.00944299224537037,
+          "sd_across_draws": 0.0018626079787533911
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.7099537037037038,
+          "sd_across_draws": 0.014457867101506669
+        },
+        "macro_f1": {
+          "mean": 0.6959519742286137,
+          "sd_across_draws": 0.015488748395147536
+        },
+        "mean_cost_regret": {
+          "mean": 0.007914446412037038,
+          "sd_across_draws": 0.0014182088788152623
+        }
+      }
+    },
+    "dropout_0.5": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.7082175925925928,
+          "sd_across_draws": 0.011700123800536198
+        },
+        "macro_f1": {
+          "mean": 0.6536013126325918,
+          "sd_across_draws": 0.015854701146780056
+        },
+        "mean_cost_regret": {
+          "mean": 0.017236591782407405,
+          "sd_across_draws": 0.002197468856944268
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.6869212962962963,
+          "sd_across_draws": 0.0181808773986169
+        },
+        "macro_f1": {
+          "mean": 0.6558264074399637,
+          "sd_across_draws": 0.021158948216731643
+        },
+        "mean_cost_regret": {
+          "mean": 0.014684579166666666,
+          "sd_across_draws": 0.00199530099890523
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.6983796296296296,
+          "sd_across_draws": 0.016661843437896395
+        },
+        "macro_f1": {
+          "mean": 0.652817583833503,
+          "sd_across_draws": 0.02070491151277329
+        },
+        "mean_cost_regret": {
+          "mean": 0.01674950115740741,
+          "sd_across_draws": 0.0020059646506181746
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.6770833333333333,
+          "sd_across_draws": 0.014409606016190674
+        },
+        "macro_f1": {
+          "mean": 0.6548709944521509,
+          "sd_across_draws": 0.01602172407798547
+        },
+        "mean_cost_regret": {
+          "mean": 0.014303754976851851,
+          "sd_across_draws": 0.0016883982074236896
+        }
+      }
+    },
+    "planner_noise_0.25": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.7738425925925926,
+          "sd_across_draws": 0.0065103523659376114
+        },
+        "macro_f1": {
+          "mean": 0.7563327286772082,
+          "sd_across_draws": 0.0065972475290424284
+        },
+        "mean_cost_regret": {
+          "mean": 0.0032384726851851856,
+          "sd_across_draws": 9.822987617952878e-05
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.7475694444444445,
+          "sd_across_draws": 0.006145168496508463
+        },
+        "macro_f1": {
+          "mean": 0.7365626963012201,
+          "sd_across_draws": 0.006011287281653813
+        },
+        "mean_cost_regret": {
+          "mean": 0.003647339814814815,
+          "sd_across_draws": 0.00010973619389820548
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.764351851851852,
+          "sd_across_draws": 0.00627993516956043
+        },
+        "macro_f1": {
+          "mean": 0.7478278046478058,
+          "sd_across_draws": 0.006156881268856777
+        },
+        "mean_cost_regret": {
+          "mean": 0.0032105174768518527,
+          "sd_across_draws": 0.00013226504683505993
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.753125,
+          "sd_across_draws": 0.007219662117477166
+        },
+        "macro_f1": {
+          "mean": 0.7438032506990115,
+          "sd_across_draws": 0.007286479880287575
+        },
+        "mean_cost_regret": {
+          "mean": 0.003449102083333333,
+          "sd_across_draws": 0.0001833133494063952
+        }
+      }
+    },
+    "planner_noise_0.5": {
+      "Hard labels": {
+        "accuracy": {
+          "mean": 0.76875,
+          "sd_across_draws": 0.010113913090256246
+        },
+        "macro_f1": {
+          "mean": 0.7523240729088086,
+          "sd_across_draws": 0.009999357905325143
+        },
+        "mean_cost_regret": {
+          "mean": 0.003254055324074074,
+          "sd_across_draws": 0.00016170821310908126
+        }
+      },
+      "Soft labels": {
+        "accuracy": {
+          "mean": 0.7474537037037037,
+          "sd_across_draws": 0.006543191678288233
+        },
+        "macro_f1": {
+          "mean": 0.7368918081623332,
+          "sd_across_draws": 0.006166867074711101
+        },
+        "mean_cost_regret": {
+          "mean": 0.0036297666666666667,
+          "sd_across_draws": 0.00019270254511605288
+        }
+      },
+      "Weighted hard labels": {
+        "accuracy": {
+          "mean": 0.7648148148148148,
+          "sd_across_draws": 0.007443488514265516
+        },
+        "macro_f1": {
+          "mean": 0.7492039803277785,
+          "sd_across_draws": 0.0075404813033130656
+        },
+        "mean_cost_regret": {
+          "mean": 0.003210401504629629,
+          "sd_across_draws": 0.0001507558845235194
+        }
+      },
+      "Weighted soft labels": {
+        "accuracy": {
+          "mean": 0.7504629629629629,
+          "sd_across_draws": 0.005458252834514627
+        },
+        "macro_f1": {
+          "mean": 0.7413118637060157,
+          "sd_across_draws": 0.0053223772392061
+        },
+        "mean_cost_regret": {
+          "mean": 0.00358008275462963,
+          "sd_across_draws": 0.00016343624916225882
+        }
+      }
+    }
+  },
+  "replicates": {
+    "clean": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7601125891071147,
+          "mean_cost_regret": 0.0032510486111111117
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.744499593254444,
+          "mean_cost_regret": 0.003588622685185185
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7476133016747564,
+          "mean_cost_regret": 0.003197060185185185
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7485702816090625,
+          "mean_cost_regret": 0.0032752523148148146
+        }
+      ]
+    },
+    "planner_missing": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7418830166027084,
+          "mean_cost_regret": 0.003511976851851851
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7514013740674801,
+          "mean_cost_regret": 0.003394733796296296
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7418830166027084,
+          "mean_cost_regret": 0.003511976851851851
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7546127724694411,
+          "mean_cost_regret": 0.0033997453703703707
+        }
+      ]
+    },
+    "workload_missing": {
+      "Hard labels": [
+        {
+          "accuracy": 0.5717592592592593,
+          "macro_f1": 0.5087732752807544,
+          "mean_cost_regret": 0.02667476157407407
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.5578703703703703,
+          "macro_f1": 0.4865137005457334,
+          "mean_cost_regret": 0.026476564814814814
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.5439814814814815,
+          "macro_f1": 0.4624871296901185,
+          "mean_cost_regret": 0.026698187499999998
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.5138888888888888,
+          "macro_f1": 0.4474567998715008,
+          "mean_cost_regret": 0.026770909722222222
+        }
+      ]
+    },
+    "dropout_0.1": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.754978354978355,
+          "mean_cost_regret": 0.0046088726851851855
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7522657085445523,
+          "mean_cost_regret": 0.004110162037037037
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7538493610078854,
+          "mean_cost_regret": 0.005400958333333333
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7332899336894577,
+          "mean_cost_regret": 0.005366111111111111
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7447037855838283,
+          "mean_cost_regret": 0.005196453703703704
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7521690918261499,
+          "mean_cost_regret": 0.004575731481481482
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7455146639130386,
+          "mean_cost_regret": 0.004627560185185185
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7364832743285071,
+          "mean_cost_regret": 0.0053278125
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7474961278701867,
+          "mean_cost_regret": 0.004543972222222222
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7335538356714828,
+          "mean_cost_regret": 0.004555962962962963
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7219236327324742,
+          "mean_cost_regret": 0.005829145833333334
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7523750148918636,
+          "mean_cost_regret": 0.004574634259259259
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7484548499539453,
+          "mean_cost_regret": 0.006647215277777779
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7495214962351225,
+          "mean_cost_regret": 0.0037498449074074075
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7488216728189223,
+          "mean_cost_regret": 0.004784525462962963
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7516835557095016,
+          "mean_cost_regret": 0.004955569444444445
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7383431817681558,
+          "mean_cost_regret": 0.004581881944444445
+        },
+        {
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7581169815864851,
+          "mean_cost_regret": 0.004263314814814815
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7495816231909276,
+          "mean_cost_regret": 0.0035113402777777777
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7499005681818182,
+          "mean_cost_regret": 0.005582675925925927
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7409743321482324,
+          "mean_cost_regret": 0.004228400462962963
+        },
+        {
+          "accuracy": 0.7361111111111112,
+          "macro_f1": 0.7236436203207256,
+          "mean_cost_regret": 0.004298541666666667
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7381203007518797,
+          "mean_cost_regret": 0.003834270833333333
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.7112705913349958,
+          "mean_cost_regret": 0.004118546296296296
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7320762432865419,
+          "mean_cost_regret": 0.004753143518518519
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7431954887218045,
+          "mean_cost_regret": 0.0038645416666666663
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7379072899450072,
+          "mean_cost_regret": 0.004426083333333334
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7275496550091936,
+          "mean_cost_regret": 0.004916854166666667
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.7072678550968159,
+          "mean_cost_regret": 0.004714819444444444
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7397565914555435,
+          "mean_cost_regret": 0.003921673611111111
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7277673017460649,
+          "mean_cost_regret": 0.004115747685185185
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7534476365278608,
+          "mean_cost_regret": 0.003506375
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.741268173744358,
+          "mean_cost_regret": 0.0038314745370370373
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7292568699690892,
+          "mean_cost_regret": 0.00367775
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.747911130718107,
+          "mean_cost_regret": 0.0038904583333333334
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7167482383109515,
+          "mean_cost_regret": 0.006177541666666667
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.73410113198838,
+          "mean_cost_regret": 0.0038452847222222226
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7400191753931237,
+          "mean_cost_regret": 0.003992189814814814
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7442433031552342,
+          "mean_cost_regret": 0.003453608796296296
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7333794146236094,
+          "mean_cost_regret": 0.005007081018518518
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7372545518151362,
+          "mean_cost_regret": 0.004460379629629629
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7286414368334971,
+          "mean_cost_regret": 0.004393726851851852
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.752463440069969,
+          "mean_cost_regret": 0.004537314814814815
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7363316696914701,
+          "mean_cost_regret": 0.0045041365740740745
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7437021983855511,
+          "mean_cost_regret": 0.0049983356481481485
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7381805981822285,
+          "mean_cost_regret": 0.004638150462962964
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7359539319311266,
+          "mean_cost_regret": 0.003945298611111111
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7334110175078629,
+          "mean_cost_regret": 0.005126391203703704
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7259860074240462,
+          "mean_cost_regret": 0.004749821759259258
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7250489236790606,
+          "mean_cost_regret": 0.004483828703703703
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7178036681381695,
+          "mean_cost_regret": 0.0054455833333333335
+        },
+        {
+          "accuracy": 0.7824074074074074,
+          "macro_f1": 0.7630059968702849,
+          "mean_cost_regret": 0.0038369606481481484
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7429553264604811,
+          "mean_cost_regret": 0.004139671296296297
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7246188642319134,
+          "mean_cost_regret": 0.003926472222222222
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7375342091724745,
+          "mean_cost_regret": 0.0047647083333333335
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7335672897562595,
+          "mean_cost_regret": 0.0054704814814814815
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7321404939199001,
+          "mean_cost_regret": 0.004262743055555556
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7432869873612162,
+          "mean_cost_regret": 0.00421693287037037
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7369012653306192,
+          "mean_cost_regret": 0.003598569444444444
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7287968263594272,
+          "mean_cost_regret": 0.005009962962962963
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7390705041323506,
+          "mean_cost_regret": 0.004154087962962964
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7205274383763458,
+          "mean_cost_regret": 0.004222240740740741
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7485009989484145,
+          "mean_cost_regret": 0.003864810185185185
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.7139149649819996,
+          "mean_cost_regret": 0.004029708333333333
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7193169149690889,
+          "mean_cost_regret": 0.005628437500000001
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7396503961978855,
+          "mean_cost_regret": 0.003850273148148148
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7394301470588236,
+          "mean_cost_regret": 0.003933094907407408
+        },
+        {
+          "accuracy": 0.7291666666666666,
+          "macro_f1": 0.7178347585798642,
+          "mean_cost_regret": 0.005470578703703704
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.7141213744241479,
+          "mean_cost_regret": 0.004032828703703704
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7365918941382532,
+          "mean_cost_regret": 0.003927736111111111
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.723152099203849,
+          "mean_cost_regret": 0.004157335648148148
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7585240260941658,
+          "mean_cost_regret": 0.003197034722222222
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7370059027507248,
+          "mean_cost_regret": 0.003770335648148148
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7330193238057725,
+          "mean_cost_regret": 0.003423611111111111
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7362149957553711,
+          "mean_cost_regret": 0.004880037037037038
+        },
+        {
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.7119791666666666,
+          "mean_cost_regret": 0.004740034722222223
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7388146120644279,
+          "mean_cost_regret": 0.0035033657407407405
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7316937268734653,
+          "mean_cost_regret": 0.003991337962962963
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7391616699964948,
+          "mean_cost_regret": 0.0034822708333333333
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7320986154418472,
+          "mean_cost_regret": 0.004794111111111111
+        }
+      ]
+    },
+    "dropout_0.3": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7124650206562703,
+          "mean_cost_regret": 0.009647650462962964
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7175791188879821,
+          "mean_cost_regret": 0.008842483796296296
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.6856089080999812,
+          "mean_cost_regret": 0.012224863425925925
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.6871697312597698,
+          "mean_cost_regret": 0.010556481481481481
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.732224202812438,
+          "mean_cost_regret": 0.005969333333333333
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7144873145460529,
+          "mean_cost_regret": 0.008669375
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7012953652673685,
+          "mean_cost_regret": 0.00902637037037037
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.6852325474309031,
+          "mean_cost_regret": 0.012896046296296296
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7220992233123645,
+          "mean_cost_regret": 0.008572761574074075
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.71042571518831,
+          "mean_cost_regret": 0.009267164351851853
+        },
+        {
+          "accuracy": 0.7291666666666666,
+          "macro_f1": 0.6914309405638885,
+          "mean_cost_regret": 0.011566293981481481
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7114651293817926,
+          "mean_cost_regret": 0.01108479398148148
+        },
+        {
+          "accuracy": 0.7384259259259259,
+          "macro_f1": 0.7071154325305219,
+          "mean_cost_regret": 0.012801178240740741
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7197872906452905,
+          "mean_cost_regret": 0.007438027777777778
+        },
+        {
+          "accuracy": 0.7268518518518519,
+          "macro_f1": 0.6890702198829939,
+          "mean_cost_regret": 0.01056676851851852
+        },
+        {
+          "accuracy": 0.7268518518518519,
+          "macro_f1": 0.689321679612733,
+          "mean_cost_regret": 0.011093868055555556
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.6741025521337473,
+          "mean_cost_regret": 0.012924541666666668
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.6953920499497509,
+          "mean_cost_regret": 0.009459745370370372
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7326995261374051,
+          "mean_cost_regret": 0.009310425925925925
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.6990078321131672,
+          "mean_cost_regret": 0.011028743055555556
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7145833333333333,
+          "mean_cost_regret": 0.009145185185185185
+        },
+        {
+          "accuracy": 0.7083333333333334,
+          "macro_f1": 0.6913549066468042,
+          "mean_cost_regret": 0.007464509259259259
+        },
+        {
+          "accuracy": 0.7013888888888888,
+          "macro_f1": 0.6826168651194552,
+          "mean_cost_regret": 0.009241497685185184
+        },
+        {
+          "accuracy": 0.6967592592592593,
+          "macro_f1": 0.6697789715957754,
+          "mean_cost_regret": 0.009500106481481481
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.7117431363266142,
+          "mean_cost_regret": 0.006070368055555556
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7257474424741255,
+          "mean_cost_regret": 0.00682592824074074
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.7037181619094147,
+          "mean_cost_regret": 0.007415261574074074
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6802987443910365,
+          "mean_cost_regret": 0.008249289351851851
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.7174871969534682,
+          "mean_cost_regret": 0.005353101851851851
+        },
+        {
+          "accuracy": 0.7013888888888888,
+          "macro_f1": 0.6827216389894567,
+          "mean_cost_regret": 0.008459344907407407
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7123475745980681,
+          "mean_cost_regret": 0.007748763888888888
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.7065671816144473,
+          "mean_cost_regret": 0.006909166666666666
+        },
+        {
+          "accuracy": 0.7291666666666666,
+          "macro_f1": 0.7097790479935229,
+          "mean_cost_regret": 0.009920875
+        },
+        {
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.7044994970122773,
+          "mean_cost_regret": 0.006013534722222221
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.6938870044133202,
+          "mean_cost_regret": 0.008893175925925926
+        },
+        {
+          "accuracy": 0.6944444444444444,
+          "macro_f1": 0.6717409603509652,
+          "mean_cost_regret": 0.010019634259259261
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6771940510852481,
+          "mean_cost_regret": 0.011662233796296297
+        },
+        {
+          "accuracy": 0.7060185185185185,
+          "macro_f1": 0.6864782459441651,
+          "mean_cost_regret": 0.007820381944444444
+        },
+        {
+          "accuracy": 0.7106481481481481,
+          "macro_f1": 0.6965697563507607,
+          "mean_cost_regret": 0.008089972222222222
+        },
+        {
+          "accuracy": 0.7129629629629629,
+          "macro_f1": 0.694680551646496,
+          "mean_cost_regret": 0.008600134259259259
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7235936385973802,
+          "mean_cost_regret": 0.008718976851851853
+        },
+        {
+          "accuracy": 0.7291666666666666,
+          "macro_f1": 0.7038299663299663,
+          "mean_cost_regret": 0.007151576388888888
+        },
+        {
+          "accuracy": 0.7129629629629629,
+          "macro_f1": 0.6810373686727381,
+          "mean_cost_regret": 0.012031085648148147
+        },
+        {
+          "accuracy": 0.7060185185185185,
+          "macro_f1": 0.6706697557735826,
+          "mean_cost_regret": 0.010791972222222222
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7316892816208822,
+          "mean_cost_regret": 0.005744516203703704
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7203115826047791,
+          "mean_cost_regret": 0.006622837962962963
+        },
+        {
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.6978514046981474,
+          "mean_cost_regret": 0.00967655787037037
+        },
+        {
+          "accuracy": 0.7175925925925926,
+          "macro_f1": 0.6890696022727273,
+          "mean_cost_regret": 0.011110548611111111
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7147371513414372,
+          "mean_cost_regret": 0.007485152777777777
+        },
+        {
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.6937946002641362,
+          "mean_cost_regret": 0.009364511574074075
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.6931580240146107,
+          "mean_cost_regret": 0.009221597222222223
+        },
+        {
+          "accuracy": 0.7384259259259259,
+          "macro_f1": 0.709187963705892,
+          "mean_cost_regret": 0.009060548611111111
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.705247446519864,
+          "mean_cost_regret": 0.012018703703703703
+        },
+        {
+          "accuracy": 0.7384259259259259,
+          "macro_f1": 0.7080737986771077,
+          "mean_cost_regret": 0.00878373611111111
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.6872348049012291,
+          "mean_cost_regret": 0.010213787037037039
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.6831542082577132,
+          "mean_cost_regret": 0.011019962962962962
+        },
+        {
+          "accuracy": 0.7060185185185185,
+          "macro_f1": 0.6700119164918317,
+          "mean_cost_regret": 0.013189291666666667
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.6844311912120697,
+          "mean_cost_regret": 0.009446087962962963
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7324770591140833,
+          "mean_cost_regret": 0.007897178240740741
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.6930895776526514,
+          "mean_cost_regret": 0.009311215277777778
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.7106481481481481,
+          "macro_f1": 0.698227547399522,
+          "mean_cost_regret": 0.008386493055555557
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6892665697181892,
+          "mean_cost_regret": 0.0075445347222222224
+        },
+        {
+          "accuracy": 0.7083333333333334,
+          "macro_f1": 0.6944744043142212,
+          "mean_cost_regret": 0.009324821759259258
+        },
+        {
+          "accuracy": 0.6898148148148148,
+          "macro_f1": 0.6722077770580375,
+          "mean_cost_regret": 0.008239305555555555
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.7039955380970015,
+          "mean_cost_regret": 0.006044023148148148
+        },
+        {
+          "accuracy": 0.7268518518518519,
+          "macro_f1": 0.7137973973855287,
+          "mean_cost_regret": 0.006816023148148148
+        },
+        {
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.7087241625939233,
+          "mean_cost_regret": 0.008665405092592593
+        },
+        {
+          "accuracy": 0.6944444444444444,
+          "macro_f1": 0.6821154234009346,
+          "mean_cost_regret": 0.008010891203703704
+        },
+        {
+          "accuracy": 0.7129629629629629,
+          "macro_f1": 0.6999192318055881,
+          "mean_cost_regret": 0.005784409722222223
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6877723648730465,
+          "mean_cost_regret": 0.006874784722222221
+        },
+        {
+          "accuracy": 0.7314814814814815,
+          "macro_f1": 0.7185530026119749,
+          "mean_cost_regret": 0.007315002314814815
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.7218927186817419,
+          "mean_cost_regret": 0.00585207175925926
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.709968841158075,
+          "mean_cost_regret": 0.008885636574074075
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.7059448362002387,
+          "mean_cost_regret": 0.006012310185185184
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6865127695271236,
+          "mean_cost_regret": 0.009812946759259259
+        },
+        {
+          "accuracy": 0.6759259259259259,
+          "macro_f1": 0.6608961963476763,
+          "mean_cost_regret": 0.01096232175925926
+        },
+        {
+          "accuracy": 0.6898148148148148,
+          "macro_f1": 0.6737293579452779,
+          "mean_cost_regret": 0.010069722222222223
+        },
+        {
+          "accuracy": 0.7083333333333334,
+          "macro_f1": 0.6936008861964656,
+          "mean_cost_regret": 0.007643416666666667
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.7036718942571859,
+          "mean_cost_regret": 0.007840909722222221
+        },
+        {
+          "accuracy": 0.7083333333333334,
+          "macro_f1": 0.6937685650005204,
+          "mean_cost_regret": 0.008203898148148148
+        }
+      ]
+    },
+    "dropout_0.5": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.665606063676712,
+          "mean_cost_regret": 0.020146791666666667
+        },
+        {
+          "accuracy": 0.7106481481481481,
+          "macro_f1": 0.6598662207357859,
+          "mean_cost_regret": 0.015804631944444442
+        },
+        {
+          "accuracy": 0.6921296296296297,
+          "macro_f1": 0.6253442913205952,
+          "mean_cost_regret": 0.01913123148148148
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6426010809842332,
+          "mean_cost_regret": 0.015281655092592593
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6654999682992513,
+          "mean_cost_regret": 0.013557194444444443
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.687539506186551,
+          "mean_cost_regret": 0.013885252314814814
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.640372887255694,
+          "mean_cost_regret": 0.018198400462962963
+        },
+        {
+          "accuracy": 0.7152777777777778,
+          "macro_f1": 0.6607151816492529,
+          "mean_cost_regret": 0.021786770833333337
+        },
+        {
+          "accuracy": 0.7175925925925926,
+          "macro_f1": 0.660330385176788,
+          "mean_cost_regret": 0.018571305555555556
+        },
+        {
+          "accuracy": 0.6921296296296297,
+          "macro_f1": 0.6282052105848384,
+          "mean_cost_regret": 0.018563067129629632
+        },
+        {
+          "accuracy": 0.6921296296296297,
+          "macro_f1": 0.6350793160762008,
+          "mean_cost_regret": 0.01747657638888889
+        },
+        {
+          "accuracy": 0.7129629629629629,
+          "macro_f1": 0.6602511972530948,
+          "mean_cost_regret": 0.016335293981481484
+        },
+        {
+          "accuracy": 0.7129629629629629,
+          "macro_f1": 0.6625601754181049,
+          "mean_cost_regret": 0.01883530324074074
+        },
+        {
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.669795582706767,
+          "mean_cost_regret": 0.015913962962962963
+        },
+        {
+          "accuracy": 0.6944444444444444,
+          "macro_f1": 0.6360636338333165,
+          "mean_cost_regret": 0.017323525462962962
+        },
+        {
+          "accuracy": 0.7199074074074074,
+          "macro_f1": 0.66994098120102,
+          "mean_cost_regret": 0.01624969212962963
+        },
+        {
+          "accuracy": 0.7175925925925926,
+          "macro_f1": 0.6624667987973412,
+          "mean_cost_regret": 0.013298988425925928
+        },
+        {
+          "accuracy": 0.7013888888888888,
+          "macro_f1": 0.640403135626302,
+          "mean_cost_regret": 0.01757881712962963
+        },
+        {
+          "accuracy": 0.7106481481481481,
+          "macro_f1": 0.6576822693884491,
+          "mean_cost_regret": 0.016941289351851855
+        },
+        {
+          "accuracy": 0.6967592592592593,
+          "macro_f1": 0.6417023664815368,
+          "mean_cost_regret": 0.01985208564814815
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6724069952804577,
+          "mean_cost_regret": 0.015791111111111113
+        },
+        {
+          "accuracy": 0.6828703703703703,
+          "macro_f1": 0.6537168882784296,
+          "mean_cost_regret": 0.014938365740740742
+        },
+        {
+          "accuracy": 0.6643518518518519,
+          "macro_f1": 0.627131069745916,
+          "mean_cost_regret": 0.015790664351851853
+        },
+        {
+          "accuracy": 0.6828703703703703,
+          "macro_f1": 0.6484577927402004,
+          "mean_cost_regret": 0.013336532407407406
+        },
+        {
+          "accuracy": 0.6689814814814815,
+          "macro_f1": 0.6436467311016698,
+          "mean_cost_regret": 0.013362418981481482
+        },
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.702774276141692,
+          "mean_cost_regret": 0.010336293981481483
+        },
+        {
+          "accuracy": 0.6782407407407407,
+          "macro_f1": 0.6442069741282339,
+          "mean_cost_regret": 0.015323983796296296
+        },
+        {
+          "accuracy": 0.6805555555555556,
+          "macro_f1": 0.648193754068858,
+          "mean_cost_regret": 0.017694412037037036
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6741082940719965,
+          "mean_cost_regret": 0.015085425925925924
+        },
+        {
+          "accuracy": 0.6527777777777778,
+          "macro_f1": 0.6147784891190325,
+          "mean_cost_regret": 0.016895738425925927
+        },
+        {
+          "accuracy": 0.6898148148148148,
+          "macro_f1": 0.6603904228618187,
+          "mean_cost_regret": 0.013894280092592592
+        },
+        {
+          "accuracy": 0.7060185185185185,
+          "macro_f1": 0.6812943945665292,
+          "mean_cost_regret": 0.010627837962962964
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6750604971898843,
+          "mean_cost_regret": 0.015729574074074073
+        },
+        {
+          "accuracy": 0.7175925925925926,
+          "macro_f1": 0.6878282365736037,
+          "mean_cost_regret": 0.011862351851851851
+        },
+        {
+          "accuracy": 0.6851851851851852,
+          "macro_f1": 0.650634465773998,
+          "mean_cost_regret": 0.01618766435185185
+        },
+        {
+          "accuracy": 0.6689814814814815,
+          "macro_f1": 0.6363056097160142,
+          "mean_cost_regret": 0.01594120601851852
+        },
+        {
+          "accuracy": 0.6944444444444444,
+          "macro_f1": 0.6569229254201681,
+          "mean_cost_regret": 0.01286124537037037
+        },
+        {
+          "accuracy": 0.6828703703703703,
+          "macro_f1": 0.6517001071932909,
+          "mean_cost_regret": 0.015230999999999998
+        },
+        {
+          "accuracy": 0.6898148148148148,
+          "macro_f1": 0.6582784374151849,
+          "mean_cost_regret": 0.015839083333333333
+        },
+        {
+          "accuracy": 0.6620370370370371,
+          "macro_f1": 0.6286917874122957,
+          "mean_cost_regret": 0.01696239351851852
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7245370370370371,
+          "macro_f1": 0.686744747696415,
+          "mean_cost_regret": 0.015952358796296296
+        },
+        {
+          "accuracy": 0.6898148148148148,
+          "macro_f1": 0.6462807550622307,
+          "mean_cost_regret": 0.016015004629629633
+        },
+        {
+          "accuracy": 0.6921296296296297,
+          "macro_f1": 0.6422361267215848,
+          "mean_cost_regret": 0.017729810185185185
+        },
+        {
+          "accuracy": 0.6782407407407407,
+          "macro_f1": 0.6265853102850831,
+          "mean_cost_regret": 0.01515181712962963
+        },
+        {
+          "accuracy": 0.7013888888888888,
+          "macro_f1": 0.6642193277937776,
+          "mean_cost_regret": 0.013793074074074074
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7087605618770029,
+          "mean_cost_regret": 0.011259106481481483
+        },
+        {
+          "accuracy": 0.6921296296296297,
+          "macro_f1": 0.6457749455458586,
+          "mean_cost_regret": 0.01786939351851852
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6549249186340813,
+          "mean_cost_regret": 0.02002206712962963
+        },
+        {
+          "accuracy": 0.7013888888888888,
+          "macro_f1": 0.652099045192336,
+          "mean_cost_regret": 0.01746204398148148
+        },
+        {
+          "accuracy": 0.6689814814814815,
+          "macro_f1": 0.6127600405627177,
+          "mean_cost_regret": 0.01895859953703704
+        },
+        {
+          "accuracy": 0.6851851851851852,
+          "macro_f1": 0.6373415676858922,
+          "mean_cost_regret": 0.017814787037037035
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6588486972760911,
+          "mean_cost_regret": 0.015428402777777779
+        },
+        {
+          "accuracy": 0.7129629629629629,
+          "macro_f1": 0.6727306024234079,
+          "mean_cost_regret": 0.017398766203703706
+        },
+        {
+          "accuracy": 0.7083333333333334,
+          "macro_f1": 0.6595092381079641,
+          "mean_cost_regret": 0.017668997685185185
+        },
+        {
+          "accuracy": 0.6828703703703703,
+          "macro_f1": 0.6326958517498933,
+          "mean_cost_regret": 0.019670046296296297
+        },
+        {
+          "accuracy": 0.6967592592592593,
+          "macro_f1": 0.6536323415073615,
+          "mean_cost_regret": 0.016511243055555555
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6544898387349856,
+          "mean_cost_regret": 0.014834208333333335
+        },
+        {
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.6577384728780051,
+          "mean_cost_regret": 0.01583052314814815
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6581415542106535,
+          "mean_cost_regret": 0.017640208333333334
+        },
+        {
+          "accuracy": 0.6782407407407407,
+          "macro_f1": 0.6308377327247175,
+          "mean_cost_regret": 0.017979564814814813
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.6782407407407407,
+          "macro_f1": 0.6565092336559352,
+          "mean_cost_regret": 0.01650046759259259
+        },
+        {
+          "accuracy": 0.6689814814814815,
+          "macro_f1": 0.646167968280668,
+          "mean_cost_regret": 0.01532107638888889
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.676494970629427,
+          "mean_cost_regret": 0.014461611111111113
+        },
+        {
+          "accuracy": 0.6550925925925926,
+          "macro_f1": 0.631483026645348,
+          "mean_cost_regret": 0.012912833333333333
+        },
+        {
+          "accuracy": 0.6759259259259259,
+          "macro_f1": 0.6595787529321019,
+          "mean_cost_regret": 0.01199076851851852
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6811352988570917,
+          "mean_cost_regret": 0.01095301851851852
+        },
+        {
+          "accuracy": 0.6643518518518519,
+          "macro_f1": 0.6395690351867843,
+          "mean_cost_regret": 0.015483451388888889
+        },
+        {
+          "accuracy": 0.6712962962962963,
+          "macro_f1": 0.6512717696213461,
+          "mean_cost_regret": 0.014791025462962962
+        },
+        {
+          "accuracy": 0.6805555555555556,
+          "macro_f1": 0.6588702168903579,
+          "mean_cost_regret": 0.015467900462962965
+        },
+        {
+          "accuracy": 0.6504629629629629,
+          "macro_f1": 0.6233123437179545,
+          "mean_cost_regret": 0.015846449074074072
+        },
+        {
+          "accuracy": 0.6921296296296297,
+          "macro_f1": 0.6708134051055337,
+          "mean_cost_regret": 0.014034409722222222
+        },
+        {
+          "accuracy": 0.6990740740740741,
+          "macro_f1": 0.6828697188727344,
+          "mean_cost_regret": 0.011775236111111111
+        },
+        {
+          "accuracy": 0.6782407407407407,
+          "macro_f1": 0.6545019232406704,
+          "mean_cost_regret": 0.015505175925925926
+        },
+        {
+          "accuracy": 0.6967592592592593,
+          "macro_f1": 0.6711770019093103,
+          "mean_cost_regret": 0.013401444444444445
+        },
+        {
+          "accuracy": 0.6712962962962963,
+          "macro_f1": 0.6434824502320012,
+          "mean_cost_regret": 0.016411097222222223
+        },
+        {
+          "accuracy": 0.6550925925925926,
+          "macro_f1": 0.6328206799320151,
+          "mean_cost_regret": 0.01596034722222222
+        },
+        {
+          "accuracy": 0.6759259259259259,
+          "macro_f1": 0.6514120803774922,
+          "mean_cost_regret": 0.01106517361111111
+        },
+        {
+          "accuracy": 0.6828703703703703,
+          "macro_f1": 0.6614641691085292,
+          "mean_cost_regret": 0.015165310185185186
+        },
+        {
+          "accuracy": 0.6782407407407407,
+          "macro_f1": 0.6585909808961331,
+          "mean_cost_regret": 0.014404238425925926
+        },
+        {
+          "accuracy": 0.6689814814814815,
+          "macro_f1": 0.6458948629515865,
+          "mean_cost_regret": 0.014624064814814815
+        }
+      ]
+    },
+    "planner_noise_0.25": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7508343811553682,
+          "mean_cost_regret": 0.0032688055555555556
+        },
+        {
+          "accuracy": 0.7800925925925926,
+          "macro_f1": 0.76260247426484,
+          "mean_cost_regret": 0.003223326388888889
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7582102889141557,
+          "mean_cost_regret": 0.0031358263888888894
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7508052448202606,
+          "mean_cost_regret": 0.0032120462962962966
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7534839511588799,
+          "mean_cost_regret": 0.003217636574074074
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7574359114437509,
+          "mean_cost_regret": 0.0032491921296296297
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7486711275654242,
+          "mean_cost_regret": 0.0033762268518518516
+        },
+        {
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7596021754358655,
+          "mean_cost_regret": 0.003159689814814815
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7513150943577235,
+          "mean_cost_regret": 0.0032799560185185184
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7442752841139105,
+          "mean_cost_regret": 0.003420083333333334
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7534407082397899,
+          "mean_cost_regret": 0.0034090324074074075
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7582458559207846,
+          "mean_cost_regret": 0.003218983796296296
+        },
+        {
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7600487929619849,
+          "mean_cost_regret": 0.0032420185185185186
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7556118738564209,
+          "mean_cost_regret": 0.0031661157407407406
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7512378671434758,
+          "mean_cost_regret": 0.0031879629629629628
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7534839511588799,
+          "mean_cost_regret": 0.0033704953703703705
+        },
+        {
+          "accuracy": 0.7870370370370371,
+          "macro_f1": 0.7696037783640906,
+          "mean_cost_regret": 0.0031496574074074074
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7573334708370982,
+          "mean_cost_regret": 0.0032393124999999996
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7573783640376678,
+          "mean_cost_regret": 0.003244483796296296
+        },
+        {
+          "accuracy": 0.7893518518518519,
+          "macro_f1": 0.7730339777937936,
+          "mean_cost_regret": 0.0029986018518518517
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.7384259259259259,
+          "macro_f1": 0.7270726593854202,
+          "mean_cost_regret": 0.0037993518518518515
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7405142330437648,
+          "mean_cost_regret": 0.0036278240740740737
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7368871468234525,
+          "mean_cost_regret": 0.0035814675925925927
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7358447415357111,
+          "mean_cost_regret": 0.0036774305555555553
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7408080681400816,
+          "mean_cost_regret": 0.0036747708333333333
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7485009989484145,
+          "mean_cost_regret": 0.003475430555555556
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7444087142586167,
+          "mean_cost_regret": 0.0035398726851851854
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7373029402598381,
+          "mean_cost_regret": 0.0035721851851851856
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.7239076573995553,
+          "mean_cost_regret": 0.003699706018518518
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7362280861606814,
+          "mean_cost_regret": 0.003647798611111111
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7355480340554967,
+          "mean_cost_regret": 0.0038013125
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.736713054617445,
+          "mean_cost_regret": 0.0034675
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.738739731364394,
+          "mean_cost_regret": 0.003594777777777778
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7390290868551738,
+          "mean_cost_regret": 0.003682550925925926
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7413423365086664,
+          "mean_cost_regret": 0.0036087060185185185
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7393149244361676,
+          "mean_cost_regret": 0.0036821296296296294
+        },
+        {
+          "accuracy": 0.7361111111111112,
+          "macro_f1": 0.7249950581204867,
+          "mean_cost_regret": 0.003909449074074074
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7300712033693484,
+          "mean_cost_regret": 0.0037659537037037037
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7397375201693617,
+          "mean_cost_regret": 0.0036148564814814815
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7342877305723268,
+          "mean_cost_regret": 0.003523722222222222
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7472770233681034,
+          "mean_cost_regret": 0.003268935185185185
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7498489265150325,
+          "mean_cost_regret": 0.0030792893518518517
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7538099404634835,
+          "mean_cost_regret": 0.0030718935185185185
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7571478002662073,
+          "mean_cost_regret": 0.0029640115740740738
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7498489265150325,
+          "mean_cost_regret": 0.0031831782407407408
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.743305415971522,
+          "mean_cost_regret": 0.0034139537037037038
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7429269825691898,
+          "mean_cost_regret": 0.0034144629629629633
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7464195662441966,
+          "mean_cost_regret": 0.003215287037037037
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7338514275701651,
+          "mean_cost_regret": 0.0034660138888888887
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7454861812658917,
+          "mean_cost_regret": 0.003358770833333333
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7494533221194282,
+          "mean_cost_regret": 0.003249662037037037
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7454861812658917,
+          "mean_cost_regret": 0.0032668564814814813
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7542152268813329,
+          "mean_cost_regret": 0.003086923611111111
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7381867100035171,
+          "mean_cost_regret": 0.0033424166666666667
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7420917014714339,
+          "mean_cost_regret": 0.0031565555555555552
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7476672551348622,
+          "mean_cost_regret": 0.003160236111111111
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7559908523857719,
+          "mean_cost_regret": 0.003057791666666667
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7542152268813329,
+          "mean_cost_regret": 0.0031655185185185185
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7564004434945311,
+          "mean_cost_regret": 0.0031699675925925927
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7429269825691898,
+          "mean_cost_regret": 0.003118625
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.733124752459994,
+          "mean_cost_regret": 0.0036730462962962958
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7402000984090535,
+          "mean_cost_regret": 0.0034594166666666666
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7392310943608891,
+          "mean_cost_regret": 0.003511111111111111
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7381624824410894,
+          "mean_cost_regret": 0.0034512523148148145
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7379841400377257,
+          "mean_cost_regret": 0.003648210648148148
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7549681011347319,
+          "mean_cost_regret": 0.003209416666666667
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7435354686973419,
+          "mean_cost_regret": 0.0035316157407407405
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.750077707578942,
+          "mean_cost_regret": 0.0032950254629629627
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7378461084830379,
+          "mean_cost_regret": 0.003448351851851852
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7518959028392991,
+          "mean_cost_regret": 0.003368300925925926
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7380608773360091,
+          "mean_cost_regret": 0.0036971782407407405
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7540472493071209,
+          "mean_cost_regret": 0.0030566111111111106
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7429370132600159,
+          "mean_cost_regret": 0.003470918981481482
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7499768260820956,
+          "mean_cost_regret": 0.0034503912037037033
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7529772972559042,
+          "mean_cost_regret": 0.003212935185185185
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7503928170594837,
+          "mean_cost_regret": 0.00326687037037037
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7403029918864097,
+          "mean_cost_regret": 0.003488773148148148
+        },
+        {
+          "accuracy": 0.7384259259259259,
+          "macro_f1": 0.7290326094331603,
+          "mean_cost_regret": 0.0038687152777777778
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7410986276207137,
+          "mean_cost_regret": 0.0034569699074074073
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7502128482972137,
+          "mean_cost_regret": 0.0034169305555555554
+        }
+      ]
+    },
+    "planner_noise_0.5": {
+      "Hard labels": [
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7571478002662073,
+          "mean_cost_regret": 0.0031355625
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7555504211894755,
+          "mean_cost_regret": 0.0031965046296296294
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7572219223206544,
+          "mean_cost_regret": 0.0031260208333333335
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7579769695426745,
+          "mean_cost_regret": 0.0030399375
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7385780874584694,
+          "mean_cost_regret": 0.003466377314814815
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7516810998617701,
+          "mean_cost_regret": 0.003348553240740741
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7425632950011934,
+          "mean_cost_regret": 0.0035547731481481485
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7564644744462078,
+          "mean_cost_regret": 0.0031741041666666667
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7399026386242302,
+          "mean_cost_regret": 0.0032732893518518523
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7407524090983731,
+          "mean_cost_regret": 0.003380759259259259
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7605671321160044,
+          "mean_cost_regret": 0.003199173611111111
+        },
+        {
+          "accuracy": 0.7615740740740741,
+          "macro_f1": 0.7454861812658917,
+          "mean_cost_regret": 0.0034127337962962965
+        },
+        {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.7537416891029272,
+          "mean_cost_regret": 0.003204074074074074
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7480324101722005,
+          "mean_cost_regret": 0.003364451388888889
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7360138808559862,
+          "mean_cost_regret": 0.003401789351851852
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7415048242163237,
+          "mean_cost_regret": 0.003469736111111111
+        },
+        {
+          "accuracy": 0.7870370370370371,
+          "macro_f1": 0.7699625579702533,
+          "mean_cost_regret": 0.003115849537037037
+        },
+        {
+          "accuracy": 0.7754629629629629,
+          "macro_f1": 0.7589771316432377,
+          "mean_cost_regret": 0.0031809583333333334
+        },
+        {
+          "accuracy": 0.7824074074074074,
+          "macro_f1": 0.7655565577372281,
+          "mean_cost_regret": 0.003139162037037037
+        },
+        {
+          "accuracy": 0.7847222222222222,
+          "macro_f1": 0.7687999752868632,
+          "mean_cost_regret": 0.002897296296296296
+        }
+      ],
+      "Soft labels": [
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7372933241580153,
+          "mean_cost_regret": 0.003899847222222222
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7337978896564011,
+          "mean_cost_regret": 0.003514381944444444
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7415491514854572,
+          "mean_cost_regret": 0.003472763888888889
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7403266438959617,
+          "mean_cost_regret": 0.003388303240740741
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7367983789070376,
+          "mean_cost_regret": 0.0034842546296296297
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7469580453805695,
+          "mean_cost_regret": 0.0035463055555555556
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7382149887887697,
+          "mean_cost_regret": 0.0036740046296296295
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7491846971422461,
+          "mean_cost_regret": 0.003316270833333333
+        },
+        {
+          "accuracy": 0.7361111111111112,
+          "macro_f1": 0.7276817430431384,
+          "mean_cost_regret": 0.003541
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7350008485084427,
+          "mean_cost_regret": 0.003589546296296296
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7301873789296548,
+          "mean_cost_regret": 0.004057043981481482
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7346799246576787,
+          "mean_cost_regret": 0.0035357777777777774
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7370059027507248,
+          "mean_cost_regret": 0.0034853749999999998
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7391406767963475,
+          "mean_cost_regret": 0.0036188171296296294
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7301823889592649,
+          "mean_cost_regret": 0.0037999074074074077
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7391156847469899,
+          "mean_cost_regret": 0.0037312777777777774
+        },
+        {
+          "accuracy": 0.7337962962962963,
+          "macro_f1": 0.7236808951653939,
+          "mean_cost_regret": 0.0040291643518518515
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7316709396985827,
+          "mean_cost_regret": 0.0037605671296296298
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7419641719310384,
+          "mean_cost_regret": 0.0036021250000000003
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7434024886449498,
+          "mean_cost_regret": 0.003548599537037037
+        }
+      ],
+      "Weighted hard labels": [
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7538075861346493,
+          "mean_cost_regret": 0.0032141018518518517
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7527786484682871,
+          "mean_cost_regret": 0.0031133148148148153
+        },
+        {
+          "accuracy": 0.7731481481481481,
+          "macro_f1": 0.7575945150739671,
+          "mean_cost_regret": 0.003057587962962963
+        },
+        {
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7622133927742356,
+          "mean_cost_regret": 0.002879145833333333
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7542377730973555,
+          "mean_cost_regret": 0.0031698703703703706
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.743305415971522,
+          "mean_cost_regret": 0.0034139537037037038
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7508883712000998,
+          "mean_cost_regret": 0.0032634074074074076
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7476730948637322,
+          "mean_cost_regret": 0.003209462962962963
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7364038483000271,
+          "mean_cost_regret": 0.003387738425925926
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7411308425007055,
+          "mean_cost_regret": 0.0034159791666666666
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7524075277005347,
+          "mean_cost_regret": 0.0032567175925925927
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7389500985418341,
+          "mean_cost_regret": 0.003490356481481482
+        },
+        {
+          "accuracy": 0.7662037037037037,
+          "macro_f1": 0.7502197016024976,
+          "mean_cost_regret": 0.003098219907407407
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7440050429333294,
+          "mean_cost_regret": 0.0032890972222222228
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7381820203918261,
+          "mean_cost_regret": 0.003123851851851852
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7421907711422578,
+          "mean_cost_regret": 0.0033936342592592594
+        },
+        {
+          "accuracy": 0.7800925925925926,
+          "macro_f1": 0.7644202626123153,
+          "mean_cost_regret": 0.0030315949074074078
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7527786484682871,
+          "mean_cost_regret": 0.0031291296296296293
+        },
+        {
+          "accuracy": 0.7685185185185185,
+          "macro_f1": 0.7524075277005347,
+          "mean_cost_regret": 0.0031689537037037038
+        },
+        {
+          "accuracy": 0.7638888888888888,
+          "macro_f1": 0.7484845170775736,
+          "mean_cost_regret": 0.0031019120370370367
+        }
+      ],
+      "Weighted soft labels": [
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.739668594542032,
+          "mean_cost_regret": 0.0038771851851851853
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7391103232793026,
+          "mean_cost_regret": 0.0033971157407407405
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7359264961890372,
+          "mean_cost_regret": 0.003631944444444444
+        },
+        {
+          "accuracy": 0.75,
+          "macro_f1": 0.7404229197309599,
+          "mean_cost_regret": 0.003532046296296296
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7386093629240502,
+          "mean_cost_regret": 0.0033519537037037033
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7486114401537287,
+          "mean_cost_regret": 0.0036287291666666664
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7436507553694542,
+          "mean_cost_regret": 0.0035579814814814814
+        },
+        {
+          "accuracy": 0.7592592592592593,
+          "macro_f1": 0.7499768260820956,
+          "mean_cost_regret": 0.003465162037037037
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7338350355603296,
+          "mean_cost_regret": 0.0035511828703703703
+        },
+        {
+          "accuracy": 0.7430555555555556,
+          "macro_f1": 0.7332056846413767,
+          "mean_cost_regret": 0.0038956944444444442
+        },
+        {
+          "accuracy": 0.7476851851851852,
+          "macro_f1": 0.7377506571485578,
+          "mean_cost_regret": 0.003805618055555555
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7474620939675419,
+          "mean_cost_regret": 0.0034580069444444445
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7423444937900747,
+          "mean_cost_regret": 0.003457768518518519
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7481799544138379,
+          "mean_cost_regret": 0.003458747685185185
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7429800911378525,
+          "mean_cost_regret": 0.0034896273148148143
+        },
+        {
+          "accuracy": 0.7523148148148148,
+          "macro_f1": 0.7439278155232797,
+          "mean_cost_regret": 0.003465969907407407
+        },
+        {
+          "accuracy": 0.7453703703703703,
+          "macro_f1": 0.7360806076417976,
+          "mean_cost_regret": 0.0036991736111111114
+        },
+        {
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.7323643806189921,
+          "mean_cost_regret": 0.003825435185185185
+        },
+        {
+          "accuracy": 0.7546296296296297,
+          "macro_f1": 0.7444087142586167,
+          "mean_cost_regret": 0.0036712106481481483
+        },
+        {
+          "accuracy": 0.7569444444444444,
+          "macro_f1": 0.7477210271473955,
+          "mean_cost_regret": 0.003381101851851852
+        }
+      ]
+    }
+  },
+  "inference_latency": {
+    "warmup_calls_per_model": 1000,
+    "timed_calls_per_model": 10000,
+    "threads": 1,
+    "python": "3.13.3",
+    "os": "Windows-11-10.0.26300-SP0",
+    "scope": "standardization, MLP forward pass, legal-action selection",
+    "results": {
+      "Hard labels": {
+        "p50_us": 36.6,
+        "p95_us": 58.1,
+        "p99_us": 156.00700000000015
+      },
+      "Soft labels": {
+        "p50_us": 36.8,
+        "p95_us": 58.90499999999992,
+        "p99_us": 145.00200000000004
+      },
+      "Weighted hard labels": {
+        "p50_us": 36.7,
+        "p95_us": 58.5,
+        "p99_us": 152.00100000000003
+      },
+      "Weighted soft labels": {
+        "p50_us": 36.6,
+        "p95_us": 58.3,
+        "p99_us": 149.00600000000014
+      }
+    }
+  },
+  "failure_cases": [
+    {
+      "category": "both_wrong",
+      "snapshot_row": {
+        "scenario_id": "shifted-v2-blended-present-s0p3-1",
+        "table": "orders",
+        "column": "created_at",
+        "archetype": "blended",
+        "reference_action": "KEEP",
+        "index_exists": "True",
+        "confidence": "0.576499",
+        "benefit_delta": "0.080716",
+        "query_frequency": "0.09",
+        "est_selectivity": "6.666666666666667e-06",
+        "est_cardinality": "150000.0",
+        "explain_startup_cost": "0.44",
+        "explain_total_cost": "8.46",
+        "explain_plan_rows": "1.0",
+        "index_scans_observed": "23",
+        "index_size_bytes": "3391488",
+        "workload_write_rate": "0.4",
+        "column_write_rate": "0.16"
+      },
+      "clean_hard": {
+        "action": "DROP",
+        "prob_index_present": 0.3698244784042186,
+        "regret": 0.080716
+      },
+      "clean_weighted_soft": {
+        "action": "DROP",
+        "prob_index_present": 0.4434765978765491,
+        "regret": 0.080716
+      },
+      "planner_missing_weighted_soft": {
+        "action": "DROP",
+        "prob_index_present": 0.4328195007408735,
+        "regret": 0.080716
+      }
+    },
+    {
+      "category": "hard_only_wrong",
+      "snapshot_row": {
+        "scenario_id": "shifted-v1-blended-absent-s0p3-0",
+        "table": "customers",
+        "column": "country",
+        "archetype": "blended",
+        "reference_action": "CREATE",
+        "index_exists": "False",
+        "confidence": "0.312835",
+        "benefit_delta": "0.0493",
+        "query_frequency": "0.08",
+        "est_selectivity": "0.1",
+        "est_cardinality": "15000.0",
+        "explain_startup_cost": "0.02",
+        "explain_total_cost": "342.52",
+        "explain_plan_rows": "1500.0",
+        "index_scans_observed": "0",
+        "index_size_bytes": "0",
+        "workload_write_rate": "0.4",
+        "column_write_rate": "0.0"
+      },
+      "clean_hard": {
+        "action": "NO-OP",
+        "prob_index_present": 0.3164358392064232,
+        "regret": 0.0493
+      },
+      "clean_weighted_soft": {
+        "action": "CREATE",
+        "prob_index_present": 0.515141008578615,
+        "regret": 0.0
+      },
+      "planner_missing_weighted_soft": {
+        "action": "NO-OP",
+        "prob_index_present": 0.35483082059964666,
+        "regret": 0.0493
+      }
+    },
+    {
+      "category": "weighted_soft_only_wrong",
+      "snapshot_row": {
+        "scenario_id": "shifted-v2-blended-absent-s0p1-1",
+        "table": "orders",
+        "column": "status",
+        "archetype": "blended",
+        "reference_action": "NO-OP",
+        "index_exists": "False",
+        "confidence": "0.579231",
+        "benefit_delta": "0.084667",
+        "query_frequency": "0.07",
+        "est_selectivity": "0.2000039996800256",
+        "est_cardinality": "50004.0",
+        "explain_startup_cost": "0.02",
+        "explain_total_cost": "1053.07",
+        "explain_plan_rows": "10001.0",
+        "index_scans_observed": "0",
+        "index_size_bytes": "0",
+        "workload_write_rate": "0.4",
+        "column_write_rate": "0.30000000000000004"
+      },
+      "clean_hard": {
+        "action": "NO-OP",
+        "prob_index_present": 0.36934487814076233,
+        "regret": 0.0
+      },
+      "clean_weighted_soft": {
+        "action": "CREATE",
+        "prob_index_present": 0.5893467851030004,
+        "regret": 0.084667
+      },
+      "planner_missing_weighted_soft": {
+        "action": "NO-OP",
+        "prob_index_present": 0.23135812905754882,
+        "regret": 0.0
+      }
+    },
+    {
+      "category": "weighted_soft_fails_without_planner",
+      "snapshot_row": {
+        "scenario_id": "shifted-v1-blended-present-s0p3-0",
+        "table": "order_items",
+        "column": "unit_price",
+        "archetype": "blended",
+        "reference_action": "KEEP",
+        "index_exists": "True",
+        "confidence": "0.411521",
+        "benefit_delta": "0.077253",
+        "query_frequency": "0.08",
+        "est_selectivity": "2.1666666666666667e-05",
+        "est_cardinality": "600000.0",
+        "explain_startup_cost": "4.54",
+        "explain_total_cost": "54.72",
+        "explain_plan_rows": "13.0",
+        "index_scans_observed": "20",
+        "index_size_bytes": "13516800",
+        "workload_write_rate": "0.4",
+        "column_write_rate": "0.1"
+      },
+      "clean_hard": {
+        "action": "KEEP",
+        "prob_index_present": 0.6853970890417642,
+        "regret": 0.0
+      },
+      "clean_weighted_soft": {
+        "action": "KEEP",
+        "prob_index_present": 0.5385473713724507,
+        "regret": 0.0
+      },
+      "planner_missing_weighted_soft": {
+        "action": "DROP",
+        "prob_index_present": 0.37490890664319176,
+        "regret": 0.077253
+      }
+    }
+  ]
+}

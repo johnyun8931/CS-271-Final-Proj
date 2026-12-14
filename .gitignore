@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.verify/
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.log

@@ -1,0 +1,3 @@
+*.pdf binary
+phase-1/data/decisions_v2.csv -text
+phase-1/data/decisions_v2.jsonl -text
